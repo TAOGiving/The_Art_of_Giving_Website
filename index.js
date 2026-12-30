@@ -219,6 +219,7 @@ let heightOutput = document.getElementById("HeightTotal");
 let subjectOutput = document.getElementById("SubjectTotal");
 let colourOutput = document.getElementById("ColourTotal");
 let focusOutput = document.getElementById("FocusTotal");
+let focusOutputMobile = document.getElementById("FocusTotalMobile");
 let finishOutput = document.getElementById("FinishTotal");
 let backgroundOutput = document.getElementById("backgroundTotal");
 let quoteTotal = document.getElementById("QuoteTotal");
@@ -245,6 +246,7 @@ let heightValue = localStorage.getItem("height");
 let subjectValue = localStorage.getItem("subjects");
 let colourValue = localStorage.getItem("colour");
 let finishValue = localStorage.getItem("finish");
+let focusValue = localStorage.getItem("focus");
 let backgroundValue = localStorage.getItem("background");
 let totalValue = localStorage.getItem("total");
 
@@ -460,6 +462,7 @@ function unhideFocus() {
 
 function focus_Head() {
   focusOutput.value = "Head";
+  focusOutputMobile.value = "Head";
   localStorage.setItem("focus", "Head");
   focusFullBody.style.backgroundColor = "";
   focusFullBody.textContent = "Full Body Painting";
@@ -469,6 +472,7 @@ function focus_Head() {
 
 function focus_FullBody() {
   focusOutput.value = "Full Body";
+  focusOutputMobile.value = "Full Body";
   localStorage.setItem("focus", "Full Body");
   focusFullBody.style.backgroundColor = "var(--burnt_terracotta) !important";
   focusFullBody.textContent = "Selected";
