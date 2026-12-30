@@ -1974,3 +1974,397 @@ div.dropdown-shop > div.dropdown-col {
 #Large_Image {
   cursor: pointer;
 }
+
+/* ========================================
+   THE ART OF GIVING - WELCOME MODAL
+======================================== */
+
+.taog-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: rgba(15, 23, 32, 0.78);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+.taog-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Main modal */
+
+.taog-modal {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  width: 100%;
+  max-width: 1100px;
+  max-height: 90vh;
+
+  background: #ffffff;
+  border-radius: 14px;
+  overflow-y: auto;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+
+  transform: translateY(25px) scale(0.98);
+  transition: transform 0.4s ease;
+}
+
+.taog-modal-overlay.active .taog-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Close button */
+
+.taog-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid #d9e0e5;
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #172b3c;
+
+  font-size: 30px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.taog-modal-close:hover {
+  background: #2872a1;
+  color: #ffffff;
+  border-color: #2872a1;
+}
+
+/* Product image */
+
+.taog-modal-image {
+  position: relative;
+  min-height: 650px;
+
+  background: #e9e7e2;
+}
+
+.taog-modal-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 650px;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Image badge */
+
+.taog-image-badge {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+
+  padding: 13px 18px;
+
+  border-radius: 50px;
+
+  background: var(--sage_green);
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.taog-image-badge span {
+  margin-right: 6px;
+  font-size: 15px;
+}
+
+/* Content area */
+
+.taog-modal-content {
+  padding: 55px 45px 35px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.taog-eyebrow {
+  margin-bottom: 12px;
+
+  color: #2872a1;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.taog-modal-content h2 {
+  margin: 0 0 15px;
+
+  color: #192b3b;
+
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.taog-modal-intro {
+  color: #66717b;
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.taog-modal-divider {
+  height: 1px;
+  width: 100%;
+
+  margin: 20px 0;
+
+  background: #dce5eb;
+}
+
+/* Features */
+
+.taog-features {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.taog-feature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.taog-feature-icon {
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #e6f0f6;
+  color: #2872a1;
+
+  font-size: 25px;
+}
+
+.taog-feature h3 {
+  margin: 0 0 4px;
+
+  color: #192b3b;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.taog-feature p {
+  margin: 0;
+
+  color: #68737c;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Price section */
+
+.taog-price-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 22px;
+
+  background: #e7f0f6;
+  border-radius: 12px;
+}
+
+.taog-price-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.taog-price-details span {
+  color: #192b3b;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.taog-price-details strong {
+  color: #2872a1;
+
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.taog-price-details small {
+  color: #66717b;
+  font-size: 10px;
+}
+
+.taog-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 15px 20px;
+  background: #2872a1;
+  color: #ffffff;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: 0.25s ease;
+}
+
+.taog-modal-cta:hover {
+  background: #194d70;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.taog-modal-footer {
+  margin: 15px 0 0;
+
+  color: #929ba2;
+
+  text-align: center;
+  font-size: 11px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 850px) {
+  .taog-modal-overlay {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .taog-modal {
+    grid-template-columns: 1fr;
+
+    max-width: 520px;
+    max-height: 94vh;
+  }
+
+  .taog-modal-image {
+    min-height: 0;
+    height: 320px;
+  }
+
+  .taog-modal-image img {
+    min-height: 0;
+    height: 320px;
+    object-position: center 35%;
+  }
+
+  .taog-modal-content {
+    padding: 28px 25px;
+  }
+
+  .taog-modal-content h2 {
+    font-size: 28px;
+  }
+
+  .taog-modal-divider {
+    margin: 15px 0;
+  }
+
+  .taog-features {
+    gap: 15px;
+  }
+
+  .taog-feature-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .taog-price-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .taog-modal-cta {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 380px) {
+  .taog-modal-image {
+    height: 240px;
+  }
+
+  .taog-modal-image img {
+    height: 240px;
+  }
+
+  .taog-modal-content {
+    padding: 22px 18px;
+  }
+
+  .taog-modal-content h2 {
+    font-size: 24px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .taog-modal,
+  .taog-modal-overlay,
+  .taog-modal-close,
+  .taog-modal-cta {
+    transition: none;
+  }
+}
